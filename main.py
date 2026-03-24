@@ -23,7 +23,7 @@ async def get_user(telegram_id: str, data: DataModel):
     user = await User.get_or_none(telegram_id=telegram_id)
     if not user or not user.chat_id:
         print(data.json())
-        return post(f'http://95.182.118.221:8000/user/detail/{telegram_id}/', data=data.json(), headers={'Content-type': 'application/json'}).json()
+        return post(f'http://localhost:8000/user/detail/{telegram_id}/', data=data.json(), headers={'Content-type': 'application/json'}).json()
 
     return {
         "id": user.id,
