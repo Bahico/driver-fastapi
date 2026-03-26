@@ -21,9 +21,17 @@ class DataModel(BaseModel):
 @app.post("/user/{telegram_id}")
 async def get_user(telegram_id: str, data: DataModel):
     user = await User.get_or_none(telegram_id=telegram_id)
-    if not user or not user.chat_id:
-        print(data.json())
+    if not user:
         return post(f'http://localhost:8000/user/detail/{telegram_id}/', data=data.json(), headers={'Content-type': 'application/json'}).json()
+
+    if not user.chat_id:
+        user.chat_id = data.chat_id
+        await user.save()
+    
+    if user.last_name != data.last_name or user.username != data.username:
+        user.last_name = data.last_name
+        user.username = data.username
+        await user.save()
 
     return {
         "id": user.id,
