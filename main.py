@@ -13,11 +13,11 @@ class DataModel(BaseModel):
     id: Optional[int] = None
     last_name: Optional[str] = None
     type: Optional[int] = None
-    telegram_id: Optional[int] = None
+    telegram_id: Optional[str] = None
     username: Optional[str] = None
-    chat_id: Optional[int] = None
-    step: Optional[int] = None
-    step_under: Optional[int] = None
+    chat_id: Optional[str] = None
+    step: Optional[str] = None
+    step_under: Optional[str] = None
 
 @app.post("/user/{telegram_id}")
 async def get_user(telegram_id: str, data: DataModel):
