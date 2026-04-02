@@ -13,7 +13,7 @@ class DataModel(BaseModel):
     id: Optional[int] = None
     last_name: Optional[str] = None
     type: Optional[int] = None
-    telegram_id: Optional[str] = None
+    telegram_id: Optional[int] = None
     username: Optional[str] = None
     chat_id: Optional[int] = None
     step: Optional[str] = None
