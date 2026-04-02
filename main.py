@@ -1,3 +1,4 @@
+from config import INTERNAL_SECRET
 from pydantic import BaseModel
 from requests import post
 from fastapi import FastAPI
@@ -23,7 +24,7 @@ async def get_user(telegram_id: str, data: DataModel):
     user = await User.get_or_none(telegram_id=telegram_id)
     if not user or not user.chat_id:
         print(data.json())
-        return post(f'http://localhost:8000/user/detail/{telegram_id}/', data=data.json(), headers={'Content-type': 'application/json'}).json()
+        return post(f'http://django:8000/user/detail/{telegram_id}/', data=data.json(), headers={'Content-type': 'application/json', "X-INTERNAL-SECRET": INTERNAL_SECRET}).json()
 
     return {
         "id": user.id,
