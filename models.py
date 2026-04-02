@@ -8,8 +8,8 @@ class User(Model):
     last_name = fields.CharField(max_length=250, null=True)
     username = fields.CharField(max_length=50, null=True)
     type = fields.IntField()
-    step = fields.CharField(max_length=200, unique=True, index=True)
-    step_under = fields.CharField(max_length=200, unique=True, index=True)
+    step = fields.CharField(max_length=200, null=True)
+    step_under = fields.CharField(max_length=200, null=True)
 
     class Meta:
         table = "user_user"
