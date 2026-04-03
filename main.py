@@ -16,8 +16,8 @@ class DataModel(BaseModel):
     telegram_id: Optional[int] = None
     username: Optional[str] = None
     chat_id: Optional[int] = None
-    step: Optional[int] = None
-    step_under: Optional[int] = None
+    step: Optional[str] = None
+    step_under: Optional[str] = None
 
 @app.post("/user/{telegram_id}")
 async def get_user(telegram_id: str, data: DataModel):
