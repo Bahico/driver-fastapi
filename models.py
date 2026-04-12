@@ -10,6 +10,7 @@ class User(Model):
     type = fields.IntField()
     step = fields.CharField(max_length=200, null=True)
     step_under = fields.CharField(max_length=200, null=True)
+    phone_number = fields.CharField(max_length=200, null=True)
 
     class Meta:
         table = "user_user"

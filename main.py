@@ -43,6 +43,7 @@ async def get_user(telegram_id: str, data: DataModel):
         "type": user.type,
         "step": user.step,
         "step_under": user.step_under,
+        "phone_number": user.phone_number,
     }
 
 
