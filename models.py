@@ -4,7 +4,7 @@ from tortoise.models import Model
 class User(Model):
     id = fields.IntField(pk=True)
     telegram_id = fields.CharField(max_length=200, unique=True, index=True)
-    chat_id = fields.CharField(max_length=200, unique=True, index=True)
+    chat_id = fields.CharField(max_length=200, null=True)
     last_name = fields.CharField(max_length=250, null=True)
     username = fields.CharField(max_length=50, null=True)
     type = fields.IntField()
