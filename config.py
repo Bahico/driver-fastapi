@@ -1,4 +1,9 @@
-# config.py
+import os
+from pathlib import Path
 
-DATABASE_URL = "mysql://fargona:ikromov0303@mysql/fargona"
-INTERNAL_SECRET = "ikromov0303"
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).with_name(".env"))
+
+DATABASE_URL = os.environ["DATABASE_URL"]
+INTERNAL_SECRET = os.environ["INTERNAL_SECRET"]

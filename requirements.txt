@@ -1,6 +1,8 @@
 aiomysql==0.3.2
 fastapi==0.124.0
 pydantic==2.12.5
+PyMySQL[rsa]
+python-dotenv==1.2.1
 requests==2.32.5
 tortoise-orm==0.25.1
 uvicorn==0.38.0
